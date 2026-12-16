@@ -1,0 +1,29 @@
+{
+    "name": "3neti/x-cockpit-default",
+    "description": "The standard Cockpit shell.",
+    "type": "library",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "git",
+            "url": "https://github.com/3neti/x-cockpit.git"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "3neti/x-cockpit": "0.1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LBHurtado\\XCockpitDefault\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["LBHurtado\\XCockpitDefault\\DefaultCockpitThemeServiceProvider"]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
