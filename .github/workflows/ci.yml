@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Composer and PHP validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict --no-check-publish
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: php -l src/DefaultCockpitThemeServiceProvider.php
+      - run: php -r 'require "vendor/autoload.php"; exit(Composer\InstalledVersions::getReference("3neti/x-cockpit") === "f340237ba5a7b93e01b1691fe2d0ab1fa52a5f4e" ? 0 : 1);'
